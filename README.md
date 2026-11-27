@@ -1,6 +1,6 @@
 # HouseIMS
 
-HouseIMS is a household inventory app built around the question *Where did we put it?* Use this guide when working with your local AI model in Continue. The [project map](project-map.md) is the short reference to give the model.
+HouseIMS is an open-source Android household inventory app built around the question *Where did we put it?* Use this guide when working with your local AI model in Continue. The [project map](project-map.md) is the short reference to give the model.
 
 ## Kotlin source tree
 

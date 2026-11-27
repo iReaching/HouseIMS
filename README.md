@@ -1,10 +1,32 @@
 # HouseIMS
 
-HouseIMS is an open-source Android household inventory app built around the question *Where did we put it?* Use this guide when working with your local AI model in Continue. The [project map](project-map.md) is the short reference to give the model.
+HouseIMS is an open-source Android app for remembering where the family put things. Search for `keys`, for example, and the sample inventory shows **Spare keys — Entryway · Blue bowl**.
 
-## Kotlin source tree
+## What works today
 
-Inside `app/src/main/java/com/example/houseims/`:
+- Browse four sample items, each with a storage spot and a quantity.
+- Search item names as you type, ignoring case. Clear the search to see every item again.
+- Add an item by entering its name and storage spot. New items start with a quantity of one.
+
+**Added items last for the current session.** A fresh launch starts with the four samples again. The project includes Room entities for inventory data, but database storage is still to be implemented.
+
+## Run the app
+
+1. Clone the repository and open its root folder in Android Studio.
+2. Install Android SDK Platform 37 through the SDK Manager and let Gradle sync.
+3. Select the `app` run configuration, choose an emulator or device running Android 7.0 (API 24) or newer, and click **Run**.
+
+To build the debug APK and run local unit tests from the repository root on Windows, run the wrapper command below.
+
+```powershell
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+```
+
+On macOS or Linux, run `sh gradlew :app:assembleDebug :app:testDebugUnitTest`.
+
+## Source layout
+
+The app uses Kotlin and Jetpack Compose with Material 3. Kotlin source lives under `app/src/main/java/com/example/houseims/`.
 
 ```text
 MainActivity.kt                App entry point
@@ -24,27 +46,8 @@ ui/
         Type.kt                Typography
 ```
 
-## Start a task in Continue
+For file responsibilities and current behavior, see the [project map](project-map.md). For local-model prompts and context selection in VS Code, see [Using Continue with HouseIMS](docs/continue.md).
 
-1. Open the HouseIMS folder in VS Code and start a fresh **Continue Chat**. Select your local AI model.
-2. Type `@Files` in the chat box and choose `project-map.md`. Use the same picker to attach the one source file that owns the behavior you want to change. For a small question, you can highlight just the relevant function and press `Ctrl+L`.
-3. Describe one outcome and how you will check it. If you want to write the code yourself, ask for one hint at a time. If your AI needs a caller or a type definition, attach that specific file next.
+## License
 
-For follow-ups in the same conversation, refer to the map you already attached. When switching to a new task, start a fresh chat and attach the map again. Leave this README, whole folders, and build output out of routine prompts. For a build error, paste the first relevant error with its file and line. [Continue’s context selection guide](https://docs.continue.dev/ide-extensions/chat/context-selection)
-
-## Try it with item search
-
-Attach the map and [InventoryHome.kt](app/src/main/java/com/example/houseims/ui/inventory/InventoryHome.kt), then send the following prompt.
-
-> I want to find an item by its name or storage spot. Using the attached file, point me to where the list is passed to the screen. Give me one hint and let me write the filter. I’ll check that “KEYS” and “blue bowl” both find Spare keys and that clearing the field restores every row.
-
-Once the filter works, attach [InventoryScreen.kt](app/src/main/java/com/example/houseims/ui/inventory/InventoryScreen.kt) for the empty-result message. Test a search that matches nothing.
-
-## When you tackle storage
-
-- **Read saved locations.** Attach [Location.kt](app/src/main/java/com/example/houseims/data/Location.kt) and [Product.kt](app/src/main/java/com/example/houseims/data/Product.kt). Ask AI to guide you through a Room query joining `locations.productId` to `products.id`. Check that one item stored in two spots produces two rows, each with its own quantity. Then connect the rows to the screen through a ViewModel.
-- **Save an item.** Begin with [AddItemDialog.kt](app/src/main/java/com/example/houseims/ui/inventory/AddItemDialog.kt). Decide how the form will supply the fields required by `Product`. When the database write is ready, wire the form’s `onSave` callback in `InventoryHome`. Insert the product and its location together using the generated product ID. Check that a failed save keeps the draft and a successful save survives an app restart.
-
-## Keep the map accurate
-
-After a feature works, update the affected row in the map to describe the behavior you verified. For example, once search passes your checks, replace the statement that every query displays all sample rows. Keep planned features and practice prompts here so AI can rely on the map as a description of the current code.
+HouseIMS is licensed under the [Apache License 2.0](LICENSE).

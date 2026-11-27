@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp" android:height="72dp" android:viewportWidth="80" android:viewportHeight="80">
+    <!-- Two storage boxes on a wall shelf, with a key hanging underneath. -->
+    <path android:pathData="M5,45H75V49H5ZM12,45V25H39V45M10,21H41V25H10ZM20,32H31M45,45V14H68V45M43,10H70V14H43ZM52,23H61M12,50V60L22,50M68,50V60L58,50M35,50V54M35,54a4,4 0,1 0,0.01 0M35,62V72H41V68H38"
+        android:strokeColor="#000000" android:strokeWidth="1.8" android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

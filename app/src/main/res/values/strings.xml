@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">HouseIMS</string>
+    <string name="find_title">Where did we put it?</string>
+    <string name="search_items">Search items or places</string>
+    <string name="search_preview">Search preview. All sample items are shown.</string>
+    <string name="sample_items">Sample items</string>
+    <string name="add_item">Add item</string>
+    <string name="quantity_here">Qty %1$d</string>
+    <string name="item_name">Item name</string>
+    <string name="storage_spot">Storage spot</string>
+    <string name="spot_example">e.g. Hall closet, top shelf</string>
+    <string name="save_preview">Preview only. Entries in this form are discarded when closed.</string>
+    <string name="save_item">Save item</string>
+    <string name="no_items_found">No items found</string>
 </resources>

@@ -10,19 +10,12 @@ Use this guide when working with your local model in VS Code. Give the model the
 
 For follow-ups in the same conversation, refer to the map you already attached. When switching to a new task, start a fresh chat and attach the map again. Leave this guide, whole folders, and build output out of routine prompts. For a build error, paste the first relevant error with its file and line. [Continue’s context selection guide](https://docs.continue.dev/ide-extensions/chat/context-selection)
 
-## Try it with item search
+## Trace an existing feature
 
-Attach the map and [InventoryHome.kt](../app/src/main/java/com/example/houseims/ui/inventory/InventoryHome.kt), and try this prompt.
+Attach the map and [InventoryHome.kt](../app/src/main/java/com/example/houseims/ui/inventory/InventoryHome.kt). A useful first question is “Why does typing either keys or bowl find my Spare keys entry?” To study the layout, attach [InventoryScreen.kt](../app/src/main/java/com/example/houseims/ui/inventory/InventoryScreen.kt).
 
-> Search already finds items by name. Help me extend the existing filter to match a storage spot too. Explain one small edit and let me write it. I’ll check that “KEYS” and “blue bowl” both find Spare keys and that clearing the search restores the whole list.
-
-To work on how results appear, attach [InventoryScreen.kt](../app/src/main/java/com/example/houseims/ui/inventory/InventoryScreen.kt). It already shows “No items found” when a nonblank search returns zero rows.
-
-## When you tackle storage
-
-- **Read saved locations.** Attach [Location.kt](../app/src/main/java/com/example/houseims/data/Location.kt) and [Product.kt](../app/src/main/java/com/example/houseims/data/Product.kt). Ask for guidance on a Room query joining `locations.productId` to `products.id`. Check that an item stored in two spots produces two rows, each with its own quantity.
-- **Save an item.** Attach [AddItemDialog.kt](../app/src/main/java/com/example/houseims/ui/inventory/AddItemDialog.kt) and `InventoryHome.kt`. The dialog already sends the name and spot to a callback that adds a row in memory. Ask how to collect the remaining product fields and save the product and its location in one database transaction. A successful save should survive an app restart. A failed save should keep the draft.
+For persistence, start with [InventoryDao.kt](../app/src/main/java/com/example/houseims/data/InventoryDao.kt). Ask how a product and location are saved together, then read [InventoryDatabaseTest.kt](../app/src/androidTest/java/com/example/houseims/InventoryDatabaseTest.kt) to see how reopening the database is checked.
 
 ## Keep the map accurate
 
-After you verify a feature, update the affected row in the project map. For example, once “blue bowl” finds Spare keys, update the search entry to say it matches both names and storage spots. Keep exercise prompts in this guide.
+After verifying a change, update the affected entry in the project map. Keep learning prompts in this guide.

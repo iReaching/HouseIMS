@@ -1,14 +1,14 @@
 # HouseIMS
 
-HouseIMS is an open-source Android app for remembering where the family put things. Search for `keys`, for example, and the sample inventory shows **Spare keys — Entryway · Blue bowl**.
+HouseIMS is an open-source Android app for remembering where the family put things. Record **Spare keys** in **Entryway · Blue bowl**, for example, and search for either `keys` or `bowl` to find them.
 
 ## What works today
 
-- Browse four sample items, each with a storage spot and a quantity.
-- Search item names as you type, ignoring case. Clear the search to see every item again.
-- Add an item by entering its name and storage spot. New items start with a quantity of one.
+- Tap **Add item** to record a name, storage spot, and quantity. The quantity starts at one.
+- Search by any part of an item name or storage spot, ignoring case. Clear the search to browse the inventory alphabetically.
+- Tap an entry to rename it, move it, or adjust its quantity. Use **Remove item** in the editor to delete it after confirmation.
 
-**Added items last for the current session.** A fresh launch starts with the four samples again. The project includes Room entities for inventory data, but database storage is still to be implemented.
+The inventory starts empty and is saved on this device with Room. It works offline and survives app restarts. Record separate entries when the same item is kept in two places. Each device maintains its own inventory.
 
 ## Run the app
 
@@ -24,6 +24,8 @@ To build the debug APK and run local unit tests from the repository root on Wind
 
 On macOS or Linux, run `sh gradlew :app:assembleDebug :app:testDebugUnitTest`.
 
+With an Android emulator running, use `.\gradlew.bat :app:connectedDebugAndroidTest` to exercise database persistence and the add, search, edit, and remove flow.
+
 ## Source layout
 
 The app uses Kotlin and Jetpack Compose with Material 3. Kotlin source lives under `app/src/main/java/com/example/houseims/`.
@@ -31,15 +33,15 @@ The app uses Kotlin and Jetpack Compose with Material 3. Kotlin source lives und
 ```text
 MainActivity.kt                App entry point
 data/
-    Product.kt                 Household items
-    Location.kt                Where an item is stored and how many are there
-    Category.kt                Item categories
-    Transaction.kt             Incoming and outgoing stock
+    InventoryDatabase.kt       Local Room database
+    InventoryDao.kt            Inventory queries and atomic writes
+    Product.kt, Location.kt    Item records and storage spots
 ui/
     inventory/
-        InventoryHome.kt       Screen state and sample items
+        InventoryHome.kt       Search and dialog wiring
+        InventoryViewModel.kt  Observes inventory and handles writes
         InventoryScreen.kt     Search field and item list
-        AddItemDialog.kt       Add-item form
+        ItemDialog.kt          Add, edit, and remove controls
     theme/
         Color.kt               Palette
         Theme.kt               Light and dark themes

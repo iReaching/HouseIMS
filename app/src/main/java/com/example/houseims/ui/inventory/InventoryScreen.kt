@@ -1,6 +1,7 @@
 package com.example.houseims.ui.inventory
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -16,15 +17,34 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.houseims.R
+import com.example.houseims.data.StoredItem
 import com.example.houseims.ui.theme.Sage
+import com.example.houseims.ui.theme.HouseIMSTheme
+
+@Preview(showBackground = true)
+@Composable
+private fun InventoryPreview() {
+    HouseIMSTheme {
+        InventoryScreen(
+            query = "", onQueryChange = {},
+            items = listOf(StoredItem(1, "Spare keys", "Entryway · Blue bowl", 1)),
+            loading = false, readFailed = false, onRetry = {}, onAddItem = {}, onEditItem = {}
+        )
+    }
+}
 
 @Composable
 internal fun InventoryScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     items: List<StoredItem>,
+    loading: Boolean,
+    readFailed: Boolean,
+    onRetry: () -> Unit,
     onAddItem: () -> Unit,
+    onEditItem: (StoredItem) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     Scaffold { insets ->
@@ -69,7 +89,7 @@ internal fun InventoryScreen(
                                 cursorColor = Sage
                             )
                         )
-                        if (query.isNotBlank() && items.isEmpty()) {
+                        if (!loading && !readFailed && query.isNotBlank() && items.isEmpty()) {
                             Text(stringResource(R.string.no_items_found), color = colors.onPrimaryContainer,
                                 style = MaterialTheme.typography.bodySmall)
                         }
@@ -81,17 +101,33 @@ internal fun InventoryScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text(stringResource(R.string.sample_items), modifier = Modifier.weight(1f).semantics { heading() },
+                        Text(stringResource(R.string.household_items), modifier = Modifier.weight(1f).semantics { heading() },
                             style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Serif)
                         FilledTonalButton(
                             onClick = onAddItem,
+                            enabled = !loading && !readFailed,
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = colors.primary, contentColor = colors.onPrimary)
                         ) { Text(stringResource(R.string.add_item)) }
                     }
                 }
+                item {
+                    when {
+                        readFailed -> Column {
+                            Text(stringResource(R.string.read_error))
+                            TextButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+                        }
+                        loading -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        items.isEmpty() && query.isBlank() -> Text(
+                            stringResource(R.string.empty_inventory),
+                            modifier = Modifier.padding(vertical = 16.dp), color = colors.onSurfaceVariant
+                        )
+                    }
+                }
                 items(items, key = { it.locationId }) { item ->
-                    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 16.dp)) {
+                    Column(Modifier.fillMaxWidth().clickable(
+                        enabled = !readFailed, onClickLabel = stringResource(R.string.edit_item)
+                    ) { onEditItem(item) }.padding(vertical = 16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             Text(item.name, modifier = Modifier.weight(1f),
@@ -100,6 +136,8 @@ internal fun InventoryScreen(
                                 modifier = Modifier.background(colors.surfaceVariant, RoundedCornerShape(8.dp))
                                     .padding(horizontal = 9.dp, vertical = 3.dp),
                                 color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
+                            Icon(painterResource(R.drawable.ic_edit), contentDescription = null,
+                                modifier = Modifier.size(18.dp), tint = colors.primary)
                         }
                         Row(Modifier.padding(top = 5.dp), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(5.dp)) {

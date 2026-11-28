@@ -8,10 +8,10 @@ import java.io.Serializable
 data class Product(                                     // Represents a product in the inventory
     @PrimaryKey(autoGenerate = true) val id: Long = 0,  // Unique identifier for the product
     val name: String,                                   // Product name
-    val sku: String,                                    // Barcode/SKU number
-    val categoryId: Int,                                // Link to Category table
+    val sku: String? = null,                            // Optional barcode/SKU
+    val categoryId: Long? = null,                       // Optional category
     val quantity: Int,                                  // Current stock count
-    val price: Double,                                  // Selling price
+    val price: Double? = null,                          // Optional selling price
     val costPrice: Double = 0.0,                        // Purchase cost (for profit tracking)
     val minQuantity: Int = 10,                          // Low-stock alert threshold
     val maxQuantity: Int = 100,                         // Max storage limit

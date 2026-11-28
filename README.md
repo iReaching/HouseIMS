@@ -26,6 +26,10 @@ On macOS or Linux, run `sh gradlew :app:assembleDebug :app:testDebugUnitTest`.
 
 With an Android emulator running, use `.\gradlew.bat :app:connectedDebugAndroidTest` to exercise database persistence and the add, search, edit, and remove flow.
 
+## Release an APK
+
+Pushing a version tag such as `v1.0` runs GitHub Actions and attaches a signed APK to a draft release. See the [release guide](docs/releases.md) for signing-key setup, the tag commands, and the manual upload option.
+
 ## Source layout
 
 The app uses Kotlin and Jetpack Compose with Material 3. Kotlin source lives under `app/src/main/java/com/example/houseims/`.
